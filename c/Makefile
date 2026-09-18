@@ -10,11 +10,11 @@
 EXE := app
 
 # C compiler
-CC := gcc
+CC := clang
 # C++ compiler
-CXX := g++
+CXX := clang
 # linker
-LD := g++
+LD := clang
 
 # C flags
 CFLAGS := -O2 -Wall -g
@@ -35,7 +35,7 @@ CXXFLAGS :=
 # dependency-generation flags
 DEPFLAGS := -MMD -MP -Isrc/
 # linker flags
-LDFLAGS := -g
+LDFLAGS := -g -dead_strip
 # library flags
 LDLIBS :=
 # packages used

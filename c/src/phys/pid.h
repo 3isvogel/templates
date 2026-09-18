@@ -1,17 +1,30 @@
 #pragma once
 
-typedef struct PIDControl PIDControl;
-typedef PIDControl* PidControl;
-
-#define PID_INTEGRATION_EULER   1
-#define PID_INTEGRATION_TRAP    2
-
 // If not specified, do not enable anti-windup
-// NOTE to tune PID enable anti-windup, once tuned disable it, as it causes minor
-// error on the I component
-#ifndef PID_INTEGRATION_ANTI_WINDUP
-#define PID_INTEGRATION_ANTI_WINDUP 0
+#ifndef PID_ANTI_WINDUP
+#define PID_ANTI_WINDUP 0
 #endif
+
+#define PID_EULER_F 1
+#define PID_EULER_B 2
+#define PID_TRAP 3
+#define PID_RK4 4
+
+// If not specified, use forward euler
+#ifndef PID_METHOD
+#define PID_METHOD PID_EULER_F
+#endif
+
+typedef struct {
+    const double K_p, K_i, K_d;
+    const double *const r, *const y;
+    double *const u;
+    double prev, acc;
+    const double min, max;
+#if PID_METHOD == PID_RK4
+    double half;
+#endif
+} PidControl;
 
 /**
  * @brief Create and initialize PID
@@ -24,23 +37,29 @@ typedef PIDControl* PidControl;
  * @param r Reference value
  * @param y Measured value
  * @param u Input value (PID output)
- * @return Pointer to PIDControl, NULL on fail
+ * @return PidControl structure
  */
 PidControl pid_init(double K_p, double K_i, double K_d,
         double min, double max,
         double* r, double* y, double *u);
 
 /**
- * @brief Destroy PID
- *
- * @param pid Pointer to PIDControl
- */
-void pid_destroy(PidControl pid);
-
-/**
  * @brief Compute PID process
  *
- * @param pid Pointer to PIDControl
+ * @param pid PidControl structure
  * @param dt Time interval
  */
-void pid_compute(PidControl pid, double dt);
+void pid_compute(PidControl *pid, double dt);
+
+#if PID_METHOD == PID_RK4
+/**
+ * @brief Sample half step (available only if PID_METHOD is PID_RK4
+ *
+ * @param pid PidControl structure
+ * @param dt Time interval
+ */
+inline void pid_half(PidControl *pid)
+{
+    pid->half = *pid->r - *pid->y;
+}
+#endif
