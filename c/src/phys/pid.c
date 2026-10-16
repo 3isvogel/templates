@@ -28,8 +28,10 @@ void pid_compute(PidControl* pid, double dt)
                     y       = *pid->y,
                     min     = pid->min,
                     max     = pid->max,
-                    prev    = pid->prev,
-                    half    = pid->half;
+#if PID_METHOD == PID_RK4
+                    half    = pid->half,
+#endif
+                    prev    = pid->prev;
 
     // x_ref(t) - y(t)
     const double e = r - y;

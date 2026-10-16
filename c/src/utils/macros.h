@@ -9,3 +9,6 @@
 #define _REF_ __FILE__ ":" STR(__LINE__) " "
 
 #define pass return *this
+
+#define likely(x)      __builtin_expect(!!(x), 1)
+#define unlikely(x)    __builtin_expect(!!(x), 0)

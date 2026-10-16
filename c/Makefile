@@ -20,6 +20,9 @@ LD := clang
 CFLAGS := -O2 -Wall -g
 # Needs -O2 or higher as it optimizes tail recursion
 
+# Prevent pointer aritmetic with void and function pointers
+CFLAGS += -Werror=pointer-arith
+
 # # Remove all logging except for errors
 # CFLAGS += -DBUILD_RELEASE
 
@@ -31,7 +34,7 @@ CFLAGS := -O2 -Wall -g
 # CFLAGS += -DLOG_DISABLE_COLOR
 
 # C++ flags
-CXXFLAGS :=
+CXXFLAGS := -g
 # dependency-generation flags
 DEPFLAGS := -MMD -MP -Isrc/
 # linker flags
