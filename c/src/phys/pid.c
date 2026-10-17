@@ -20,7 +20,9 @@ PidControl pid_init(double K_p, double K_i, double K_d,
     };
 }
 
+#if PID_METHOD == PID_RK4
 static const double inv6 = 1.0/6;
+#endif
 
 void pid_compute(PidControl* pid, double dt)
 {
