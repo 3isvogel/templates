@@ -4,7 +4,7 @@
 #define STR2(x) #x
 #define STR(x) STR2(x)
 #define CON2(a, b) (a##b)
-#define CON(a, b) CON(a, b)
+#define CON(a, b) CON2(a, b)
 
 #define _REF_ __FILE__ ":" STR(__LINE__) " "
 
