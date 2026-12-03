@@ -37,7 +37,7 @@ int lru_destroy(Lru lru);
  */
 void* lru_get_page(Lru lru, uint id);
 
-/** Example
+/* Example
 
 #define PAGE_SIZE 1024
 #define CACHE_SIZE 128
@@ -82,3 +82,5 @@ int main(int argc, char* argv[]) {
 
     if (!lru_destroy(cache)) return -1;
 }
+
+*/
